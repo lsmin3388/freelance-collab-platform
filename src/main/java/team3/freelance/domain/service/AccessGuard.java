@@ -34,9 +34,4 @@ public class AccessGuard {
         }
         return u;
     }
-
-    /** 로그인하지 않았으면 null (공개 조회 화면용) */
-    public User currentUserOrNull(LoginSession session) {
-        return session == null ? null : users.findById(session.userId()).orElse(null);
-    }
 }

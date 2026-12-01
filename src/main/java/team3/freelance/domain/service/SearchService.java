@@ -3,12 +3,13 @@ package team3.freelance.domain.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import team3.freelance.data.repository.ProjectRepository;
+import team3.freelance.data.repository.UserRepository;
 import team3.freelance.domain.model.DomainException;
 import team3.freelance.domain.model.ErrorCode;
 import team3.freelance.domain.model.Project;
 import team3.freelance.domain.model.ProjectState;
-import team3.freelance.domain.service.ReadModels.ProjectDetail;
-import team3.freelance.domain.service.ReadModels.ProjectSummary;
+import team3.freelance.domain.model.User;
+import team3.freelance.domain.service.ReadModels.*;
 
 import java.util.List;
 
@@ -16,12 +17,12 @@ import java.util.List;
 @Service
 public class SearchService {
 
-    private final AccessGuard guard;
     private final ProjectRepository projects;
+    private final UserRepository users;
 
-    public SearchService(AccessGuard guard, ProjectRepository projects) {
-        this.guard = guard;
+    public SearchService(ProjectRepository projects, UserRepository users) {
         this.projects = projects;
+        this.users = users;
     }
 
     /** searchProjects(조건): 모집 중만 (B_1) */
@@ -35,6 +36,7 @@ public class SearchService {
     @Transactional(readOnly = true)
     public ProjectDetail getProjectDetail(LoginSession s, Long projectId) {
         Project p = projects.findById(projectId).orElseThrow(() -> new DomainException(ErrorCode.NOT_FOUND));
-        return ProjectDetail.of(p, guard.currentUserOrNull(s));
+        User viewer = s == null ? null : users.findById(s.userId()).orElse(null);   // 공개 조회: 로그인하지 않아도 된다
+        return ProjectDetail.of(p, viewer);
     }
 }
