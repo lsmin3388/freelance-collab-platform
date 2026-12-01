@@ -5,10 +5,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import team3.freelance.domain.model.Attachment;
-import team3.freelance.domain.model.Project;
-import team3.freelance.domain.model.ProjectState;
-import team3.freelance.domain.model.Proposal;
+import team3.freelance.domain.model.project.Attachment;
+import team3.freelance.domain.model.project.Project;
+import team3.freelance.domain.model.project.ProjectState;
+import team3.freelance.domain.model.project.Proposal;
 
 import java.util.List;
 import java.util.Optional;
