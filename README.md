@@ -16,7 +16,7 @@ Java 21이 필요하다.
 
 ```bash
 ./gradlew bootRun          # http://localhost:8080
-./gradlew test             # 35개 시험
+./gradlew test             # 36개 시험
 ```
 
 시연 계정(비밀번호 모두 `1234`)과 제안 3건이 접수된 프로젝트 1개가 자동으로 만들어진다.
@@ -53,3 +53,4 @@ Mock 실패를 흉내 내려면 `--mock.notification.always-fail=true` 또는 `-
 | `ProjectScenarioTest` (27) | 시나리오별 Model 규칙과 예외 흐름. 거부되면 상태가 그대로인지도 함께 확인 |
 | `CoreFlowIntegrationTest` (5) | Service부터 DB·Mock까지 전체 흐름, 결렬 후 재선정, 통지·정산 실패, 권한, 양측 동시 확인 |
 | `WebFlowTest` (3) | 화면 요청으로 선정부터 완료까지, 로그인·403 처리, 모든 화면 렌더링 |
+| `DesignDependencyTest` (1) | 생성자로 받는 의존이 설계 문서 계층 구조의 의존 화살표 안에 있는지 |
