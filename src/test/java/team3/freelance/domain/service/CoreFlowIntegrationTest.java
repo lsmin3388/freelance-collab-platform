@@ -3,18 +3,24 @@ package team3.freelance.domain.service;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestConstructor;
 import org.springframework.transaction.support.TransactionTemplate;
 import team3.freelance.data.external.NotificationLog;
 import team3.freelance.data.external.NotificationLogRepository;
 import team3.freelance.data.external.NotificationService;
 import team3.freelance.data.external.PaymentService;
 import team3.freelance.data.repository.ProjectRepository;
-import team3.freelance.domain.model.*;
-import team3.freelance.domain.service.ReadModels.ActionResult;
+import team3.freelance.domain.model.DomainException;
+import team3.freelance.domain.model.ErrorCode;
+import team3.freelance.domain.model.ProjectState;
+import team3.freelance.domain.model.ProposalSort;
+import team3.freelance.domain.model.ReviewDecision;
+import team3.freelance.domain.model.Role;
+import team3.freelance.domain.model.User;
+import team3.freelance.domain.service.ReadModels.*;
 
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
@@ -32,19 +38,38 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 @SpringBootTest
 @ActiveProfiles("test")
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_EACH_TEST_METHOD)
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 class CoreFlowIntegrationTest {
 
-    @Autowired AccountService accounts;
-    @Autowired ProjectService projectService;
-    @Autowired MatchingService matching;
-    @Autowired AgreementService agreements;
-    @Autowired DeliveryService delivery;
-    @Autowired CollaborationService collaboration;
-    @Autowired ProjectRepository projects;
-    @Autowired NotificationLogRepository notificationLogs;
-    @Autowired NotificationService notificationService;
-    @Autowired PaymentService paymentService;
-    @Autowired TransactionTemplate tx;
+    final AccountService accounts;
+    final ProjectService projectService;
+    final MatchingService matching;
+    final AgreementService agreements;
+    final DeliveryService delivery;
+    final CollaborationService collaboration;
+    final ProjectRepository projects;
+    final NotificationLogRepository notificationLogs;
+    final NotificationService notificationService;
+    final PaymentService paymentService;
+    final TransactionTemplate tx;
+
+    CoreFlowIntegrationTest(AccountService accounts, ProjectService projectService, MatchingService matching,
+                            AgreementService agreements, DeliveryService delivery, CollaborationService collaboration,
+                            ProjectRepository projects, NotificationLogRepository notificationLogs,
+                            NotificationService notificationService, PaymentService paymentService,
+                            TransactionTemplate tx) {
+        this.accounts = accounts;
+        this.projectService = projectService;
+        this.matching = matching;
+        this.agreements = agreements;
+        this.delivery = delivery;
+        this.collaboration = collaboration;
+        this.projects = projects;
+        this.notificationLogs = notificationLogs;
+        this.notificationService = notificationService;
+        this.paymentService = paymentService;
+        this.tx = tx;
+    }
 
     LoginSession client, f1, f2, f3;
     Long pid;

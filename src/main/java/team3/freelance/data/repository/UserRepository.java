@@ -1,7 +1,7 @@
 package team3.freelance.data.repository;
 
-import team3.freelance.domain.model.User;
 import org.springframework.data.jpa.repository.JpaRepository;
+import team3.freelance.domain.model.User;
 
 import java.util.Optional;
 

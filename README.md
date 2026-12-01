@@ -46,6 +46,22 @@ Mock 실패를 흉내 내려면 `--mock.notification.always-fail=true` 또는 `-
 - 업무 규칙은 모두 `domain.model`에 있다. 규칙을 어기면 `DomainException(ErrorCode)`이 나고 아무것도 바뀌지 않는다. 화면은 그 사유를 보여 준다.
 - 설계 문서의 상세 시퀀스(그림 2-7 ~ 2-12)에 나오는 메시지는 모두 이 코드의 메서드 이름과 같다. 설계 문서 원본의 `check_code.py`로 확인한다.
 
+## 객체 조립 (생성자 주입)
+
+컴포넌트 스캔과 `@Autowired`를 쓰지 않는다. `AppConfig`(Composition Root)가 모든 객체를 생성자로 만들어 연결한다.
+
+```java
+@Bean
+public DeliveryService deliveryService() {
+    return new DeliveryService(accessGuard(), projectRepository, fileStorage(), paymentService(),
+            notificationService(), txManager);
+}
+```
+
+- Spring이 직접 만드는 것은 JPA Repository와 트랜잭션 관리자뿐이고, `AppConfig` 생성자로만 받는다. 설정값(`app.file-storage.root`, `mock.*.always-fail`)도 여기서 받아 넘긴다.
+- Service·Repository·Mock 클래스에는 `@Service`/`@Component`가 없다. 화면 클래스의 `@Controller`는 요청 매핑 표시로만 남아 있고, 생성은 `AppConfig`가 한다.
+- 연결은 설계 문서 그림 2-2 ~ 2-6의 의존 화살표와 같다. `DesignDependencyTest`가 각 클래스의 생성자 파라미터가 설계 화살표 안에 있는지 확인한다.
+
 ## 시험
 
 | 시험 | 범위 |

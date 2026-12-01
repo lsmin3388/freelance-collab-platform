@@ -1,18 +1,16 @@
 package team3.freelance.domain.service;
 
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import team3.freelance.data.repository.ProjectRepository;
 import team3.freelance.domain.model.Project;
 import team3.freelance.domain.model.Role;
 import team3.freelance.domain.model.User;
-import team3.freelance.domain.service.ReadModels.ProjectSummary;
+import team3.freelance.domain.service.ReadModels.*;
 
 import java.time.LocalDate;
 import java.util.List;
 
 /** 프로젝트 서비스 (Added). 프로젝트 등록과 내 프로젝트 조회. */
-@Service
 public class ProjectService {
 
     private final AccessGuard guard;

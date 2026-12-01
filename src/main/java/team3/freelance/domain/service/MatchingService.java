@@ -2,13 +2,20 @@ package team3.freelance.domain.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import team3.freelance.data.external.NotificationService;
 import team3.freelance.data.repository.ProjectRepository;
-import team3.freelance.domain.model.*;
+import team3.freelance.domain.model.DomainException;
+import team3.freelance.domain.model.ErrorCode;
+import team3.freelance.domain.model.Project;
+import team3.freelance.domain.model.ProjectState;
+import team3.freelance.domain.model.Proposal;
+import team3.freelance.domain.model.ProposalSort;
+import team3.freelance.domain.model.ProposalState;
+import team3.freelance.domain.model.Role;
+import team3.freelance.domain.model.User;
 import team3.freelance.domain.service.ReadModels.*;
 
 import java.util.ArrayList;
@@ -19,7 +26,6 @@ import java.util.List;
  * 상태를 바꾸는 요청은 [권한 확인 → 잠금 조회 → Model 연산 → 저장]을 하나의 저장 단위(트랜잭션)로 묶고,
  * 커밋이 끝난 뒤에 알림(Mock)을 호출한다.
  */
-@Service
 public class MatchingService {
 
     private static final Logger log = LoggerFactory.getLogger(MatchingService.class);

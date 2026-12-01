@@ -2,7 +2,6 @@ package team3.freelance.domain.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -10,7 +9,20 @@ import team3.freelance.data.external.NotificationService;
 import team3.freelance.data.external.PaymentService;
 import team3.freelance.data.repository.FileStorage;
 import team3.freelance.data.repository.ProjectRepository;
-import team3.freelance.domain.model.*;
+import team3.freelance.domain.model.AgreementVersion;
+import team3.freelance.domain.model.Deliverable;
+import team3.freelance.domain.model.DomainException;
+import team3.freelance.domain.model.ErrorCode;
+import team3.freelance.domain.model.Feedback;
+import team3.freelance.domain.model.FileInfo;
+import team3.freelance.domain.model.Project;
+import team3.freelance.domain.model.ProjectState;
+import team3.freelance.domain.model.Proposal;
+import team3.freelance.domain.model.ReviewDecision;
+import team3.freelance.domain.model.Role;
+import team3.freelance.domain.model.Settlement;
+import team3.freelance.domain.model.SubmitEligibility;
+import team3.freelance.domain.model.User;
 import team3.freelance.domain.service.ReadModels.*;
 
 import java.util.ArrayList;
@@ -19,7 +31,6 @@ import java.util.List;
 /**
  * 결과물 서비스 (Added). 결과물 제출(핵심 시나리오 3), 검토·피드백과 완료 처리(핵심 시나리오 4).
  */
-@Service
 public class DeliveryService {
 
     private static final Logger log = LoggerFactory.getLogger(DeliveryService.class);

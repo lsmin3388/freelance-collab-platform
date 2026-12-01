@@ -2,8 +2,6 @@ package team3.freelance;
 
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.stereotype.Component;
 import team3.freelance.domain.model.Role;
 import team3.freelance.domain.model.User;
 import team3.freelance.domain.service.AccountService;
@@ -18,8 +16,6 @@ import java.util.Set;
  * 시연용 데이터. 계정 4개(비밀번호 모두 1234)와 제안 3건이 접수된 '모집 중' 프로젝트 1개를 만든다.
  * 실제 Service를 거쳐 만들므로 이 데이터도 업무 규칙을 지킨다.
  */
-@Component
-@ConditionalOnProperty(name = "app.seed-demo-data", havingValue = "true")
 class DemoData implements ApplicationRunner {
 
     private final AccountService accounts;

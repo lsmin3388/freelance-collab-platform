@@ -1,13 +1,13 @@
 package team3.freelance.presentation;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestConstructor;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.hamcrest.Matchers.containsString;
@@ -19,9 +19,14 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 @DirtiesContext(classMode = DirtiesContext.ClassMode.AFTER_CLASS)
+@TestConstructor(autowireMode = TestConstructor.AutowireMode.ALL)
 class WebFlowTest {
 
-    @Autowired MockMvc mvc;
+    final MockMvc mvc;
+
+    WebFlowTest(MockMvc mvc) {
+        this.mvc = mvc;
+    }
 
     MockHttpSession login(String email) throws Exception {
         MockHttpSession s = new MockHttpSession();

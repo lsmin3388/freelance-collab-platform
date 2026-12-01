@@ -9,7 +9,7 @@ import team3.freelance.domain.model.ErrorCode;
 
 /** 화면 조회 중 업무 규칙 위반이 나면 오류 화면을 보여 준다. 로그인이 필요하면 로그인 화면으로 보낸다. */
 @ControllerAdvice
-class ViewErrorHandler {
+public class ViewErrorHandler {
 
     @ExceptionHandler(DomainException.class)
     String handle(DomainException e, Model model, HttpServletResponse response) {

@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import team3.freelance.domain.service.LoginSession;
 import team3.freelance.domain.service.MatchingService;
-import team3.freelance.domain.service.ReadModels.ActionResult;
+import team3.freelance.domain.service.ReadModels.*;
 import team3.freelance.domain.service.SearchService;
 
 import java.util.List;

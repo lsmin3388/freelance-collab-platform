@@ -1,15 +1,12 @@
 package team3.freelance.data.external;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 
 /** 결제·정산 서비스 «Mock». 정산 결과(성공·실패)만 돌려준다. */
-@Component
 public class PaymentService {
 
     private volatile boolean alwaysFail;
 
-    public PaymentService(@Value("${mock.payment.always-fail:false}") boolean alwaysFail) {
+    public PaymentService(boolean alwaysFail) {
         this.alwaysFail = alwaysFail;
     }
 

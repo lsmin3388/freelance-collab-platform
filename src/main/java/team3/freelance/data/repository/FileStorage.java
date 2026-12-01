@@ -1,7 +1,5 @@
 package team3.freelance.data.repository;
 
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -14,12 +12,11 @@ import java.util.UUID;
  * 파일 저장소 (Added). 파일 본문을 저장하고 저장키를 돌려준다. 같은 키에 덮어쓰지 않는다(CREATE_NEW).
  * 업무 데이터(Attachment)에는 저장키만 남는다.
  */
-@Component
 public class FileStorage {
 
     private final Path root;
 
-    public FileStorage(@Value("${app.file-storage.root}") String root) {
+    public FileStorage(String root) {
         this.root = Path.of(root).toAbsolutePath().normalize();
         try {
             Files.createDirectories(this.root);

@@ -1,6 +1,5 @@
 package team3.freelance.domain.service;
 
-import org.springframework.stereotype.Component;
 import team3.freelance.data.repository.UserRepository;
 import team3.freelance.domain.model.DomainException;
 import team3.freelance.domain.model.ErrorCode;
@@ -11,7 +10,6 @@ import team3.freelance.domain.model.User;
  * 권한 확인 (Added). 세션의 로그인 여부와 역할만 확인한다 (M_4).
  * '이 프로젝트의 의뢰자·선정 프리랜서인가'는 Project.isOwnedBy·isAssignedTo가 판단한다.
  */
-@Component
 public class AccessGuard {
 
     private final UserRepository users;

@@ -2,13 +2,20 @@ package team3.freelance.domain.service;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.transaction.support.TransactionTemplate;
 import team3.freelance.data.external.NotificationService;
 import team3.freelance.data.repository.ProjectRepository;
-import team3.freelance.domain.model.*;
+import team3.freelance.domain.model.Agreement;
+import team3.freelance.domain.model.AgreementState;
+import team3.freelance.domain.model.AgreementVersion;
+import team3.freelance.domain.model.ConfirmOutcome;
+import team3.freelance.domain.model.DomainException;
+import team3.freelance.domain.model.ErrorCode;
+import team3.freelance.domain.model.Project;
+import team3.freelance.domain.model.Proposal;
+import team3.freelance.domain.model.User;
 import team3.freelance.domain.service.ReadModels.*;
 
 import java.time.LocalDate;
@@ -20,7 +27,6 @@ import java.util.List;
  * 합의 서비스 (Added). 합의안 수정·확인·결렬(New)과 버전 조회 ― 핵심 시나리오 2.
  * 의뢰자와 선정 프리랜서가 합의안을 번갈아 고치고, 같은 개정번호를 양쪽이 확인하면 확정된다.
  */
-@Service
 public class AgreementService {
 
     private static final Logger log = LoggerFactory.getLogger(AgreementService.class);

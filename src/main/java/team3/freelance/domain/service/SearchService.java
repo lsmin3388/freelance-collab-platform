@@ -1,6 +1,5 @@
 package team3.freelance.domain.service;
 
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import team3.freelance.data.repository.ProjectRepository;
 import team3.freelance.data.repository.UserRepository;
@@ -14,7 +13,6 @@ import team3.freelance.domain.service.ReadModels.*;
 import java.util.List;
 
 /** 탐색 서비스 (Added). 모집 중 프로젝트 목록과 프로젝트 상세. */
-@Service
 public class SearchService {
 
     private final ProjectRepository projects;

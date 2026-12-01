@@ -1,6 +1,5 @@
 package team3.freelance.domain.service;
 
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import team3.freelance.data.repository.FileStorage;
 import team3.freelance.data.repository.ProjectRepository;
@@ -19,7 +18,6 @@ import java.util.Map;
 import java.util.function.Function;
 
 /** 협업 서비스 (Added). 이번 구현에서는 진행 현황·활동 이력 조회와 결과물 파일 내려받기만 둔다. */
-@Service
 public class CollaborationService {
 
     private final AccessGuard guard;
