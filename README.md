@@ -34,15 +34,28 @@ Mock 실패를 흉내 내려면 `--mock.notification.always-fail=true` 또는 `-
 
 ## 구조 (설계 문서 Phase 2 계층과 같음)
 
+패키지는 먼저 계층으로 나누고, 그 안을 설계 문서의 하위 시스템(3.1 탐색 및 매칭 · 3.2 협업 진행 관리 · 3.3 결과물 및 피드백 관리 · 3.5 계정 및 플랫폼 운영)으로 한 번 더 나눈다.
+
 | 계층 | 패키지 | 클래스 |
 |---|---|---|
-| Presentation | `presentation` | `ProposalListView`, `AgreementView`, `DeliverableView`, `ReviewView` 등 (`@Controller` + Thymeleaf) |
-| Domain.Service | `domain.service` | `MatchingService`, `AgreementService`, `DeliveryService`, `AccessGuard` 등 |
-| Domain.Model | `domain.model` | `Project`, `Proposal`, `Agreement`, `AgreementVersion`, `Deliverable`, `Feedback`, `Settlement`, `HistoryEntry` 등 |
+| Presentation | `presentation.matching` | `SearchView`, `ProjectFormView`, `ProjectDetailView`, `ProposalListView` |
+| | `presentation.collaboration` | `AgreementView`, `WorkspaceView` |
+| | `presentation.delivery` | `DeliverableView`, `ReviewView` |
+| | `presentation.account` | `LoginView`, `ProfileView` |
+| | `presentation.common` | `Flash`, `ViewErrorHandler` |
+| Domain.Service | `domain.service.matching` | `SearchService`, `ProjectService`, `MatchingService` |
+| | `domain.service.collaboration` | `AgreementService`, `CollaborationService` |
+| | `domain.service.delivery` | `DeliveryService` |
+| | `domain.service.account` | `AccountService` |
+| | `domain.service.common` | `AccessGuard`, `LoginSession`, `ReadModels`, `UploadedFile` |
+| Domain.Model | `domain.model.project` | `Project`(입구), `Proposal`, `Agreement`, `AgreementVersion`, `ChangeRequest`, `Deliverable`, `Feedback`, `Settlement`, `Attachment`, `HistoryEntry` 등 |
+| | `domain.model.account` | `User`, `Role` |
+| | `domain.model.common` | `DomainException`, `ErrorCode`, `Text` |
 | Data.Repository | `data.repository` | `ProjectRepository`, `UserRepository`, `FileStorage` |
 | Data.External (Mock) | `data.external` | `NotificationService`(+`NotificationLog`), `PaymentService`, `AuthService` |
 
-- 상태를 바꾸는 요청은 모두 같은 순서로 처리한다. 권한 확인(`AccessGuard`) → 행 잠금 조회(`ProjectRepository.findByIdForUpdate`) → `Project` 연산 → 저장까지가 하나의 트랜잭션이고, 커밋 뒤에 Mock을 호출한다.
+- `domain.model`만은 하위 시스템이 아니라 저장 단위(집약)로 나눈다. `Project`의 구성 객체(합의·결과물·정산 등)는 상태 변경 메서드를 package-private으로 두어, 모든 변경이 `Project`를 거치게 컴파일러가 막는다. 하위 시스템별로 쪼개면 이 메서드들을 public으로 열어야 하므로 나누지 않았다.
+- 상태를 바꾸는 요청은 모두 같은 순서로 처리한다(설계 문서 2.3.3). 권한 확인(`AccessGuard`) → 행 잠금 조회(`ProjectRepository.findByIdForUpdate`) → `Project` 연산 → 저장까지가 하나의 트랜잭션이고, 커밋 뒤에 Mock을 호출한다.
 - 업무 규칙은 모두 `domain.model`에 있다. 규칙을 어기면 `DomainException(ErrorCode)`이 나고 아무것도 바뀌지 않는다. 화면은 그 사유를 보여 준다.
 - 설계 문서의 상세 시퀀스(그림 2-7 ~ 2-12)에 나오는 메시지는 모두 이 코드의 메서드 이름과 같다. 설계 문서 원본의 `check_code.py`로 확인한다.
 

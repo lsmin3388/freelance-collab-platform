@@ -2,12 +2,12 @@ package team3.freelance;
 
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
-import team3.freelance.domain.model.Role;
-import team3.freelance.domain.model.User;
-import team3.freelance.domain.service.AccountService;
-import team3.freelance.domain.service.LoginSession;
-import team3.freelance.domain.service.MatchingService;
-import team3.freelance.domain.service.ProjectService;
+import team3.freelance.domain.model.account.Role;
+import team3.freelance.domain.model.account.User;
+import team3.freelance.domain.service.account.AccountService;
+import team3.freelance.domain.service.common.LoginSession;
+import team3.freelance.domain.service.matching.MatchingService;
+import team3.freelance.domain.service.matching.ProjectService;
 
 import java.time.LocalDate;
 import java.util.Set;
