@@ -1,6 +1,5 @@
 package team3.freelance.domain.service;
 
-import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import team3.freelance.data.external.AuthService;
 import team3.freelance.data.repository.UserRepository;
@@ -12,7 +11,6 @@ import team3.freelance.domain.model.User;
 import java.util.Set;
 
 /** 계정 서비스 (Added). 이번 구현에서는 가입·로그인만 둔다. */
-@Service
 public class AccountService {
 
     private final UserRepository users;

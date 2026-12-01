@@ -1,12 +1,10 @@
 package team3.freelance.data.external;
 
-import org.springframework.stereotype.Component;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 /** 인증 서비스 «Mock». 이메일·비밀번호를 메모리에 두고 인증 결과만 돌려준다. */
-@Component
 public class AuthService {
 
     private final Map<String, String> accounts = new ConcurrentHashMap<>();

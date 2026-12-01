@@ -1,14 +1,14 @@
 package team3.freelance.data.repository;
 
-import team3.freelance.domain.model.Attachment;
-import team3.freelance.domain.model.Project;
-import team3.freelance.domain.model.ProjectState;
-import team3.freelance.domain.model.Proposal;
 import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import team3.freelance.domain.model.Attachment;
+import team3.freelance.domain.model.Project;
+import team3.freelance.domain.model.ProjectState;
+import team3.freelance.domain.model.Proposal;
 
 import java.util.List;
 import java.util.Optional;
